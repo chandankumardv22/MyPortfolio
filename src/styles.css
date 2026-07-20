@@ -1,0 +1,225 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Fallback palette for browsers without oklch() support. */
+  --background: #050816;
+  --foreground: #f8f9fb;
+  --card: #11152b;
+  --card-foreground: #f8f9fb;
+  --popover: #0d1226;
+  --popover-foreground: #f8f9fb;
+
+  --primary: #7c3aed;
+  --primary-foreground: #f8f9fb;
+  --secondary: #06b6d4;
+  --secondary-foreground: #050816;
+  --accent: #f59e0b;
+  --accent-foreground: #050816;
+
+  --muted: #1a2138;
+  --muted-foreground: #a5afc7;
+  --destructive: #dc2626;
+  --destructive-foreground: #f8f9fb;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #7c3aed;
+
+  /* Portfolio palette */
+  --background: oklch(0.12 0.04 275);       /* #050816-ish */
+  --foreground: oklch(0.98 0.005 250);
+  --card: oklch(0.18 0.04 275);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.15 0.04 275);
+  --popover-foreground: oklch(0.98 0.005 250);
+
+  --primary: oklch(0.55 0.25 295);          /* #7C3AED violet */
+  --primary-foreground: oklch(0.98 0.005 250);
+  --secondary: oklch(0.75 0.15 210);        /* #06B6D4 cyan */
+  --secondary-foreground: oklch(0.12 0.04 275);
+  --accent: oklch(0.78 0.16 75);            /* #F59E0B amber */
+  --accent-foreground: oklch(0.12 0.04 275);
+
+  --muted: oklch(0.22 0.03 275);
+  --muted-foreground: oklch(0.72 0.03 260);
+  --destructive: oklch(0.6 0.24 27);
+  --destructive-foreground: oklch(0.98 0.005 250);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.55 0.25 295);
+
+  --gradient-primary: linear-gradient(135deg, #7C3AED 0%, #4F46E5 45%, #06B6D4 100%);
+  --gradient-radial: radial-gradient(ellipse at top, rgba(124,58,237,0.25), transparent 60%);
+  --shadow-glow: 0 0 40px -8px rgba(124, 58, 237, 0.55);
+  --shadow-glow-cyan: 0 0 40px -8px rgba(6, 182, 212, 0.55);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background: #050816;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(124, 58, 237, 0.4);
+    color: white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #050816; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7C3AED, #06B6D4);
+    border-radius: 999px;
+  }
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glass-strong {
+  background: rgba(10, 12, 30, 0.65);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(18, 22, 42, 0.85);
+  }
+
+  .glass-strong {
+    background: rgba(10, 12, 30, 0.92);
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #A78BFA 0%, #06B6D4 50%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-primary {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 40px -8px rgba(124, 58, 237, 0.55);
+}
+
+@utility glow-cyan {
+  box-shadow: 0 0 40px -8px rgba(6, 182, 212, 0.55);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgba(124,58,237,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6,182,212,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@utility bg-mesh {
+  background:
+    radial-gradient(at 15% 20%, rgba(124, 58, 237, 0.35) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(6, 182, 212, 0.25) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(245, 158, 11, 0.15) 0px, transparent 50%),
+    #050816;
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-r)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg); }
+}
+
+@keyframes gradient-move {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@utility animate-blob { animation: blob 18s ease-in-out infinite; }
+@utility animate-float { animation: float 6s ease-in-out infinite; }
+@utility animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-move 8s ease infinite;
+}
