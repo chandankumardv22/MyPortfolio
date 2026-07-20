@@ -11,15 +11,56 @@ type Project = {
   tech: string[];
   features: string[];
   challenges: string;
+  future?: string;
   achievements: string;
   github: string;
   demo: string;
   gradient: string;
+  /** Path from public/, e.g. "/projects/dairyflow.png" */
+  image?: string;
 };
+
+function ProjectCover({ project, variant }: { project: Project; variant: "card" | "modal" }) {
+  const initials = project.title
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 3);
+
+  if (project.image) {
+    return (
+      <>
+        <img
+          src={project.image}
+          alt={`${project.title} preview`}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className="absolute inset-0" style={{ background: project.gradient }} />
+      <div className="absolute inset-0 bg-grid opacity-30 mix-blend-overlay" />
+      <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
+        <div
+          className={`font-display font-bold text-white/90 drop-shadow ${
+            variant === "modal" ? "text-3xl sm:text-5xl" : "text-3xl"
+          }`}
+        >
+          {variant === "modal" ? project.title : initials}
+        </div>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent" />
+    </>
+  );
+}
 
 const projects: Project[] = [
   {
-  title: "DairyFlow - Smart Dairy Farm Management System",
+  title: "DairyStack - Smart Dairy Farm Management System",
   category: "Full Stack",
   overview: "A cloud-based dairy farm management platform that streamlines animal management, milk production, feed tracking, employee operations, inventory, and business analytics through a modern enterprise dashboard.",
   tech: ["React", "TypeScript", "Tailwind CSS", "Flask", "SQLAlchemy", "MySQL", "TiDB Cloud", "JWT", "Render", "Vercel"],
@@ -38,31 +79,60 @@ const projects: Project[] = [
   github: "https://github.com/chandankumardv22/Dairy-Farm-Management",
   demo: "https://dairystack.vercel.app",
   gradient: "linear-gradient(135deg,#06B6D4,#0EA5E9)",
+  image: "/projects/dairyflow.png",
 },
   {
-    title: "Sales Analytics Dashboard",
-    category: "Data Analytics",
-    overview: "Interactive BI dashboard turning raw CSVs into decision-ready insights.",
-    tech: ["React", "D3.js", "Python", "FastAPI"],
-    features: ["Drill-down charts", "Forecasting", "PDF export", "Custom KPIs"],
-    challenges: "Streaming large datasets to the browser without freezing the UI.",
-    achievements: "Cut report prep time from days to minutes.",
-    github: "#",
-    demo: "#",
-    gradient: "linear-gradient(135deg,#F59E0B,#EF4444)",
-  },
+  title: "ResumeNavigator",
+  category: "Full Stack",
+  overview: "A modern ATS resume analysis platform that evaluates resumes against job descriptions, identifies skill gaps, and provides actionable recommendations through an interactive dashboard.",
+  tech: [
+    "React",
+    "FastAPI",
+    "Python",
+    "MongoDB",
+    "NLP",
+    "PDFMiner",
+    "JWT",
+    "Render",
+    "Vercel"
+  ],
+  features: [
+    "ATS Resume Scoring",
+    "Resume–JD Matching",
+    "Skill Gap Analysis",
+    "PDF/DOCX Parsing",
+    "Interactive Dashboard",
+    "Career Recommendations"
+  ],
+  challenges: "Building an accurate resume parser across different resume formats while improving ATS scoring using NLP and semantic similarity techniques.",
+  achievements: "Developed and deployed a full-stack ATS resume analyzer with cloud hosting, secure authentication, and intelligent resume evaluation.",
+   github: "https://github.com/chandankumardv22/ResumeNavigator",
+  demo: "https://resumenavigator.vercel.app",
+  gradient: "linear-gradient(135deg,#06B6D4,#0EA5E9)",
+  image: "/projects/resume-analyzer.png",
+},
   {
-    title: "Resume Analyzer",
-    category: "Python",
-    overview: "AI-powered tool that scores resumes against job descriptions and suggests improvements.",
-    tech: ["Python", "spaCy", "Flask", "React"],
-    features: ["Keyword scoring", "ATS check", "Improvement tips", "PDF parsing"],
-    challenges: "Extracting structured data from noisy PDF layouts.",
-    achievements: "Helped 200+ students land interviews.",
-    github: "#",
-    demo: "#",
-    gradient: "linear-gradient(135deg,#A78BFA,#EC4899)",
-  },
+  title: "Business Intelligence Dashboard Suite",
+  category: "Data Analytics",
+  overview: "A comprehensive Power BI dashboard suite that transforms raw retail data into actionable business insights through interactive visualizations, KPI tracking, and advanced analytics.",
+  tech: ["Power BI", "DAX", "Power Query", "Data Modeling", "Excel"],
+  features: [
+    "Executive Dashboard",
+    "Sales Analysis Dashboard",
+    "Product Performance Dashboard",
+    "Customer Analysis Dashboard",
+    "Financial Analysis Dashboard",
+    "Interactive KPI Cards",
+    "Dynamic Filters & Slicers",
+    "Business Insights"
+  ],
+  challenges: "Designed an interactive multi-dashboard BI solution by building optimized DAX measures, data models, and intuitive visualizations to simplify complex business analysis.",
+  achievements: "Built a five-dashboard Business Intelligence suite that enables interactive analysis of sales, products, customers, and financial performance for data-driven decision making.",
+  github: "#",
+  demo: "#",
+  gradient: "linear-gradient(135deg,#2563EB,#06B6D4)",
+  image: "/projects/bi-dashboard.png",
+},
   {
     title: "Attendance Management System",
     category: "Backend",
@@ -175,14 +245,7 @@ export function Projects() {
                 className="group relative overflow-hidden rounded-2xl glass p-0 text-left transition [transform-style:preserve-3d] hover:glow-primary"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <div className="absolute inset-0" style={{ background: p.gradient }} />
-                  <div className="absolute inset-0 bg-grid opacity-30 mix-blend-overlay" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="font-display text-3xl font-bold text-white/90 drop-shadow">
-                      {p.title.split(" ").map((w) => w[0]).join("").slice(0, 3)}
-                    </div>
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent" />
+                  <ProjectCover project={p} variant="card" />
                   <div className="absolute right-3 top-3 rounded-full glass-strong px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/80">
                     {p.category}
                   </div>
@@ -235,11 +298,8 @@ export function Projects() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="relative aspect-[16/8] overflow-hidden rounded-2xl" style={{ background: active.gradient }}>
-                <div className="absolute inset-0 bg-grid opacity-25 mix-blend-overlay" />
-                <div className="absolute inset-0 grid place-items-center font-display text-5xl font-bold text-white/90">
-                  {active.title}
-                </div>
+              <div className="relative aspect-[16/8] overflow-hidden rounded-2xl">
+                <ProjectCover project={active} variant="modal" />
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -269,10 +329,12 @@ export function Projects() {
                     <h4 className="mb-1 text-xs uppercase tracking-widest text-[#F59E0B]">Challenges</h4>
                     <p>{active.challenges}</p>
                   </div>
-                  <div>
-                    <h4 className="mb-1 text-xs uppercase tracking-widest text-[#F59E0B]">Future Scope</h4>
-                    <p>{active.future}</p>
-                  </div>
+                  {active.future && (
+                    <div>
+                      <h4 className="mb-1 text-xs uppercase tracking-widest text-[#F59E0B]">Future Scope</h4>
+                      <p>{active.future}</p>
+                    </div>
+                  )}
                   <div>
                     <h4 className="mb-1 text-xs uppercase tracking-widest text-[#F59E0B]">Achievements</h4>
                     <p>{active.achievements}</p>

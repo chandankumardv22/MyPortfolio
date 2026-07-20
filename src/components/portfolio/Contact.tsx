@@ -6,14 +6,13 @@ import { SectionHeader } from "./SectionHeader";
 
 const contacts = [
   { icon: Mail, label: "Email", value: "chandankumardv22@gmail.com" },
-  { icon: Phone, label: "Phone", value: "+91 98765 43210" },
+  { icon: Phone, label: "Phone", value: "+91 7760115498" },
   { icon: MapPin, label: "Location", value: "Bengaluru, India" },
 ];
 
 const socials = [
   { icon: Github, label: "GitHub", href: "https://github.com/chandankumardv22" },
   { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
-  { icon: Twitter, label: "Twitter", href: "https://twitter.com" },
   { icon: Instagram, label: "Instagram", href: "https://instagram.com/chandankuamardv22" },
 ];
 

@@ -54,7 +54,7 @@ export function Navbar() {
             <span className="grid h-8 w-8 place-items-center rounded-lg text-sm font-bold text-white" style={{ background: "linear-gradient(135deg,#7C3AED,#06B6D4)" }}>
               C
             </span>
-            <span className="hidden font-display text-sm font-semibold tracking-tight sm:block">
+            <span className="hidden font-display text-sm font-semibold tracking-tight whitespace-nowrap sm:block">
               Chandan Kumar <span className="text-gradient">DV</span>
             </span>
           </a>

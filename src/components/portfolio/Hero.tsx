@@ -80,7 +80,7 @@ export function Hero() {
           >
             <span className="text-white/70">Hi, I'm</span>
             <br />
-            <span className="text-gradient animate-gradient" style={{ backgroundImage: "linear-gradient(90deg,#A78BFA,#06B6D4,#F59E0B,#A78BFA)" }}>
+            <span className="text-gradient animate-gradient whitespace-nowrap" style={{ backgroundImage: "linear-gradient(90deg,#A78BFA,#06B6D4,#F59E0B,#A78BFA)" }}>
               Chandan Kumar DV
             </span>
           </motion.h1>
@@ -163,13 +163,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="mt-10 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-4"
+            className="mt-10 grid max-w-lg grid-cols-3 gap-3"
           >
             {[
-              { v: "25+", l: "Projects" },
-              { v: "500+", l: "Contributions" },
-              { v: "20+", l: "Technologies" },
-              { v: "400+", l: "DSA Solved" },
+              { v: "97%", l: "in 10th" },
+              { v: "96%", l: "in 2nd PUC" },
+              { v: "8.4*", l: "BE CGPA" },
             ].map((s) => (
               <div
                 key={s.l}

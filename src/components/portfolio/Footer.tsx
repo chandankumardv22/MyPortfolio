@@ -18,7 +18,7 @@ export function Footer() {
               <span className="grid h-8 w-8 place-items-center rounded-lg text-sm font-bold text-white" style={{ background: "linear-gradient(135deg,#7C3AED,#06B6D4)" }}>
                 C
               </span>
-              <span className="font-display font-semibold">Chandan Kumar <span className="text-gradient">DV</span></span>
+              <span className="font-display font-semibold">Chandan Kumar DV</span>
             </div>
             <p className="mt-3 max-w-sm text-sm text-white/50">
               Full stack engineer building fast, beautiful, thoughtful software.
